@@ -15,7 +15,7 @@ import { PacienteService } from '@features/paciente/services/paciente.service';
         [fotoUrl]="fotoUrl"
         [subtitulo]="subtitulo"
         [itens]="itens"
-        rotaLogout="/menu-inicial"
+        rotaLogout="/login"
       />
       <main class="paciente-conteudo"><router-outlet /></main>
     </div>

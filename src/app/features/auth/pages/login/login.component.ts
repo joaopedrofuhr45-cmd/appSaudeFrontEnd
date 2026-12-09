@@ -1,5 +1,5 @@
-import { AfterViewInit, Component, NgZone, OnInit, inject } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { AfterViewInit, Component, NgZone, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import {
   FormBuilder,
   FormGroup,
@@ -19,11 +19,10 @@ import { renderGoogleIdentityButton } from '@core/auth/services/google-identity'
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css'],
 })
-export class LoginComponent implements OnInit, AfterViewInit {
+export class LoginComponent implements AfterViewInit {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   private readonly formBuilder = inject(FormBuilder);
-  private readonly route = inject(ActivatedRoute);
   private readonly zone = inject(NgZone);
 
   loginForm: FormGroup = this.formBuilder.group({
@@ -35,7 +34,6 @@ export class LoginComponent implements OnInit, AfterViewInit {
 
   IsLoading = false;
 
-  perfil: 'paciente' | 'atendente' | 'medico' = 'paciente';
   googleError: string | null = null;
 
   ngAfterViewInit(): void {
@@ -43,20 +41,8 @@ export class LoginComponent implements OnInit, AfterViewInit {
       .catch(() => { this.googleError = 'Não foi possível carregar o acesso pelo Google.'; });
   }
 
-  ngOnInit(): void {
-    const perfilDaRota = this.route.snapshot.data['perfil'];
-
-    if (
-      perfilDaRota === 'paciente' ||
-      perfilDaRota === 'atendente' ||
-      perfilDaRota === 'medico'
-    ) {
-      this.perfil = perfilDaRota;
-    }
-  }
-
   voltar(): void {
-    this.router.navigate(['/menu-inicial']);
+    this.router.navigate(['/']);
   }
 
   onSubmit(): void {
@@ -80,14 +66,13 @@ export class LoginComponent implements OnInit, AfterViewInit {
         next: () => {
           this.authService.me().subscribe({
             next: (me) => {
+              const destino = this.destinoDashboard(me.role);
               this.IsLoading = false;
-              const rotaDestino =
-                me.role === 'ATENDENTE'
-                  ? '/atendente/home'
-                  : me.role === 'USUARIO'
-                    ? '/paciente/dashboard'
-                    : '/medico/dashboard';
-              this.router.navigate([rotaDestino]);
+              if (!destino) {
+                this.errorMessage = 'Seu perfil não possui uma área de acesso configurada.';
+                return;
+              }
+              void this.router.navigate([destino]);
             },
             error: () => {
               this.IsLoading = false;
@@ -106,16 +91,28 @@ export class LoginComponent implements OnInit, AfterViewInit {
       });
   }
 
+  private destinoDashboard(role: string): string | null {
+    const destinos: Record<string, string> = {
+      ATENDENTE: '/atendente/home',
+      USUARIO: '/paciente/dashboard',
+      MEDICO: '/medico/dashboard',
+    };
+    return destinos[role] ?? null;
+  }
+
   private entrarComGoogle(credential: string): void {
     this.IsLoading = true;
     this.googleError = null;
     this.authService.loginWithGoogle(credential).subscribe({
       next: () => this.authService.me().subscribe({
         next: (me) => {
+          const destino = this.destinoDashboard(me.role);
           this.IsLoading = false;
-          const destino = me.role === 'ATENDENTE' ? '/atendente/home'
-            : me.role === 'USUARIO' ? '/paciente/dashboard' : '/medico/dashboard';
-          this.router.navigate([destino]);
+          if (!destino) {
+            this.googleError = 'Seu perfil não possui uma área de acesso configurada.';
+            return;
+          }
+          void this.router.navigate([destino]);
         },
         error: () => { this.IsLoading = false; this.googleError = 'Não foi possível identificar o perfil autenticado.'; },
       }),

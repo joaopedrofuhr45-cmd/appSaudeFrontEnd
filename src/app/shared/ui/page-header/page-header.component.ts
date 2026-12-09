@@ -9,7 +9,7 @@ import { RouterLink } from '@angular/router';
   styleUrl: './page-header.component.css'
 })
 export class PageHeaderComponent {
-  @Input() rotaVoltar = '/menu-inicial';
+  @Input() rotaVoltar = '/login';
   @Input() textoVoltar = 'Voltar ao menu inicial';
   @Input() acaoLabel?: string;
   @Input() acaoRota?: string;

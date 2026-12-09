@@ -1,7 +1,7 @@
 <div class="layout">
   <app-sidebar nome="Médico" subtitulo="Área médica"
     [itens]="[{label:'Consultas do dia',rota:'/medico/dashboard'},{label:'Configurações',rota:'/medico/configuracoes'}]"
-    rotaLogout="/menu-inicial" />
+    rotaLogout="/login" />
   <main class="conteudo">
     <app-page-header rotaVoltar="/medico/dashboard" textoVoltar="Voltar para consultas do dia" />
     @if (carregando) { <p>Carregando consulta...</p> }

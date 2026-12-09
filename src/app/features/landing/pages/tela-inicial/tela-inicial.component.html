@@ -5,6 +5,7 @@
     <div class="hero-texto" appReveal="esquerda">
       <h1>Cuidado com a sua <span class="texto-gradiente">saúde</span>,<br>de forma simples</h1>
       <p>Conecte pacientes, médicos e atendentes em um só lugar.</p>
+      <a routerLink="/login" class="hero-cta">Entrar na minha conta <span aria-hidden="true">→</span></a>
     </div>
 
     <div class="hero-icones" appReveal="direita" [appRevealDelay]="150">
@@ -57,7 +58,7 @@
     <div class="perfis">
       <article class="card-perfil" appReveal [appRevealDelay]="0">
         <span class="etapa-numero">01</span>
-        <h3>Escolha seu perfil</h3>
+        <h3>Acesse sua área</h3>
         <p>
           Acesse a plataforma como paciente, médico ou atendente e encontre
           recursos para sua rotina.
@@ -127,7 +128,7 @@
     <p>
       Acesse a plataforma e encontre as ferramentas certas para o seu perfil.
     </p>
-    <a routerLink="/menu-inicial" class="btn-chamada">
+    <a routerLink="/login" class="btn-chamada">
       Entrar na plataforma
       <span class="btn-chamada-seta" aria-hidden="true">→</span>
     </a>
@@ -200,7 +201,7 @@
             Enviar e-mail
             <span aria-hidden="true">→</span>
           </a>
-          <a class="btn-contato btn-contato-outline" routerLink="/menu-inicial">
+          <a class="btn-contato btn-contato-outline" routerLink="/login">
             Entrar na plataforma
           </a>
         </div>

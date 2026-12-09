@@ -66,9 +66,7 @@
       <div id="google-signin-button" class="google-button-host"></div>
       @if (googleError) { <p class="form-error" role="alert">{{ googleError }}</p> }
 
-      @if (perfil === 'paciente') {
-        <p class="signup-prompt">Ainda não tem uma conta? <a routerLink="/cadastro">Criar conta</a></p>
-      }
+      <p class="signup-prompt">Ainda não tem uma conta? <a routerLink="/cadastro">Criar conta</a></p>
 
       <app-button variante="voltar" type="button" class="back-button" (clicked)="voltar()">
         ← Voltar
