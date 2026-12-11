@@ -168,6 +168,7 @@ app-button ::ng-deep .btn-primario { height: 54px; border-radius: 11px; backgrou
 app-button ::ng-deep .btn-primario:hover { background: var(--cor-primaria-escura); }
 .divider { display: flex; align-items: center; gap: 16px; color: var(--cor-texto-suave); font-size: 13px; }
 .divider::before, .divider::after { height: 1px; flex: 1; background: var(--cor-borda); content: ''; }
+.google-button-host:empty { display: none; }
 .google-button-host { display: flex; min-height: 48px; align-items: center; justify-content: center; }
 .signup-prompt { margin: 1px 0 0; color: var(--cor-texto-secundario); font-size: 14px; text-align: center; }
 .signup-prompt a { color: var(--cor-link); font-weight: 650; text-decoration: none; }
@@ -175,7 +176,7 @@ app-button ::ng-deep .btn-primario:hover { background: var(--cor-primaria-escura
 app-button.back-button { width: auto; }
 app-button.back-button ::ng-deep .btn-voltar { height: 36px; border-color: transparent; color: var(--cor-texto-secundario); font-size: 13px; }
 app-button.back-button ::ng-deep .btn-voltar:hover { background: var(--cor-primaria-clara); color: var(--cor-link); }
-.form-error { margin: -8px 0 0; color: var(--cor-erro); font-size: 13px; line-height: 1.45; }
+.form-error { margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--st-cancelado-bg); color: var(--st-cancelado-fg); font-size: 14px; font-weight: 500; line-height: 1.45; text-align: left; }
 
 @media (max-width: 1000px) {
   .login-page { grid-template-columns: minmax(0, .9fr) minmax(440px, 1.1fr); }

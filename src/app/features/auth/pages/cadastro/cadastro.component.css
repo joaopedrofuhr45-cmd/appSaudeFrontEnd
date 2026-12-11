@@ -170,7 +170,7 @@
 .login-prompt { margin: 28px 0 0; color: var(--cor-texto-secundario); text-align: center; font-size: 15px; }
 .login-prompt a { color: #099e91; font-weight: 650; text-decoration: none; }
 .login-prompt a:hover { text-decoration: underline; }
-.form-error { margin: 0 0 16px; color: var(--cor-erro); font-size: 14px; }
+.form-error { margin: 0 0 16px; padding: 12px 14px; border-radius: 10px; background: var(--st-cancelado-bg); color: var(--st-cancelado-fg); font-size: 14px; font-weight: 500; line-height: 1.45; }
 
 @media (max-width: 980px) {
   .signup-page { grid-template-columns: minmax(0, .9fr) minmax(430px, 1.1fr); }
