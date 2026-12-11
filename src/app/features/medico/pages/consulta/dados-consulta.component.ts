@@ -1,20 +1,17 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
-import { SidebarComponent } from '@shared/ui/sidebar/sidebar.component';
-import { PageHeaderComponent } from '@shared/ui/page-header/page-header.component';
-import { StatusBadgeComponent, StatusConsulta } from '@features/consulta/components/status-badge/status-badge.component';
+import { statusParaBadge, statusTexto } from '@features/consulta/utils/status';
+import { StatusBadgeComponent } from '@features/consulta/components/status-badge/status-badge.component';
 import { ConsultaService } from '@features/consulta/services/consulta.service';
 import { ConsultaDetalhe } from '@features/consulta/models/consulta.model';
 
 @Component({
   selector: 'app-dados-consulta',
   standalone: true,
-  imports: [DatePipe, SidebarComponent, PageHeaderComponent, StatusBadgeComponent],
-  templateUrl: './dados-consulta.component.html',
-  styleUrl: './dados-consulta.component.css'
-})
+  imports: [DatePipe, RouterLink, StatusBadgeComponent],
+  templateUrl: './dados-consulta.component.html' })
 export class DadosConsultaComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -33,9 +30,8 @@ export class DadosConsultaComponent implements OnInit {
     });
   }
 
-  statusParaBadge(status: string): StatusConsulta {
-    return status.toLowerCase().replace('_', '-') as StatusConsulta;
-  }
+  readonly statusParaBadge = statusParaBadge;
+  readonly statusTexto = statusTexto;
 
   abrirAtendimento(): void {
     if (this.id) this.router.navigate(['/medico/consulta', this.id, 'atendimento']);

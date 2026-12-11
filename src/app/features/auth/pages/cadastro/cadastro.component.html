@@ -1,11 +1,12 @@
 <main class="signup-page">
-  <section class="brand-panel" aria-label="appSaúde">
-    <a href="/" class="brand-logo" aria-label="appSaúde, início">
+  <app-theme-toggle class="tema-canto" />
+  <section class="brand-panel" aria-label="Saúde+">
+    <a href="/" class="brand-logo" aria-label="Saúde+, início">
       <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
         <path d="M24 42S5 30.8 5 17.7C5 9.8 14.3 5.4 21 11l3 2.6 3-2.6c6.7-5.6 16-1.2 16 6.7C43 30.8 24 42 24 42Z" />
         <path class="brand-pulse" d="M10 24h8l3.5-7 5 15 4-9H39" />
       </svg>
-      <span>app<span>Saúde</span></span>
+      <span>Saúde<span>+</span></span>
     </a>
 
     <div class="brand-message">
@@ -65,7 +66,7 @@
 
       <div class="divider"><span>ou</span></div>
       <div id="google-signup-button" class="google-button-host"></div>
-      <p class="login-prompt">Já tem uma conta? <a href="/login-paciente">Entrar</a></p>
+      <p class="login-prompt">Já tem uma conta? <a routerLink="/login">Entrar</a></p>
     </form>
   </section>
 </main>

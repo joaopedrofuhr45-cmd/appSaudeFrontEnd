@@ -1,39 +1,26 @@
 <header class="topo-mobile">
   <button type="button" class="menu-btn" (click)="alternar()" [attr.aria-expanded]="aberto"
           aria-controls="menu-lateral" aria-label="Abrir menu">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-         stroke-linecap="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
       <path d="M4 7h16M4 12h16M4 17h16" />
     </svg>
   </button>
   <div class="logo">
-    <span class="marca" aria-hidden="true">♥</span>
+    <svg class="marca" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.4-9.3C1.2 8.3 3 5 6.3 5c2 0 3.5 1.1 4.2 2.4h3C14.2 6.1 15.700 5 17.700 5 21 5 22.800 8.300 21.400 11.700 19.500 16.400 12 21 12 21Z"/></svg>
     <span class="titulo">Saúde<span class="mais">+</span></span>
   </div>
-  <span class="avatar" aria-hidden="true">@if (fotoSrc) { <img [src]="fotoSrc" alt="" /> } @else { {{ iniciais }} }</span>
+  <app-theme-toggle />
 </header>
 
 <div class="fundo" [class.visivel]="aberto" (click)="fechar()" aria-hidden="true"></div>
 
 <aside class="side" id="menu-lateral" [class.aberto]="aberto">
   <div class="logo">
-    <span class="marca" aria-hidden="true">♥</span>
+    <svg class="marca" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.4-9.3C1.2 8.3 3 5 6.3 5c2 0 3.5 1.1 4.2 2.4h3C14.2 6.1 15.700 5 17.700 5 21 5 22.800 8.300 21.400 11.700 19.500 16.400 12 21 12 21Z"/></svg>
     <span class="titulo">Saúde<span class="mais">+</span></span>
   </div>
 
-  <div class="who">
-    <span class="avatar" aria-hidden="true">
-      @if (fotoSrc) { <img [src]="fotoSrc" alt="" /> } @else { {{ iniciais }} }
-      <span class="online"></span>
-    </span>
-    <div class="dados">
-      <p class="nome" [title]="nome">{{ nome }}</p>
-      <p class="subtitulo" [title]="subtitulo">{{ subtitulo }}</p>
-    </div>
-  </div>
-
   <nav class="nav" aria-label="Menu principal">
-    <span class="secao">Menu</span>
     @for (item of itens; track item.rota) {
       <a class="navitem" [routerLink]="item.rota" routerLinkActive="ativo" (click)="fechar()">
         <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -59,27 +46,30 @@
             }
           }
         </svg>
-        <span class="rotulo">{{ item.label }}</span>
+        <span class="item-texto">{{ item.label }}</span>
       </a>
     }
   </nav>
 
-  <div class="ajuda">
-    <svg class="ecg" viewBox="0 0 120 32" fill="none" stroke="currentColor" stroke-width="2"
-         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M2 17h26l6-12 9 24 8-18 5 6h62" />
-    </svg>
-    <p class="ajuda-titulo">Precisa de ajuda?</p>
-    <p class="ajuda-texto">Fale com a recepção da unidade.</p>
-  </div>
-
   <div class="rodape">
-    <a class="sair" [routerLink]="rotaLogout" (click)="fechar()">
-      <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3" /><path d="M16 8l4 4-4 4M20 12H9" />
-      </svg>
-      Sair da conta
-    </a>
+    <div class="who">
+      <span class="avatar" aria-hidden="true">
+        @if (fotoSrc) { <img [src]="fotoSrc" alt="" /> } @else { {{ iniciais }} }
+      </span>
+      <div class="identidade">
+        <p class="nome" [title]="nome">{{ nome }}</p>
+        <p class="subtitulo" [title]="subtitulo">{{ subtitulo }}</p>
+      </div>
+    </div>
+    <div class="acoes">
+      <app-theme-toggle [comRotulo]="true" />
+      <button type="button" class="sair" (click)="pedirSaida()">
+        <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3" /><path d="M16 8l4 4-4 4M20 12H9" />
+        </svg>
+        Sair
+      </button>
+    </div>
   </div>
 </aside>

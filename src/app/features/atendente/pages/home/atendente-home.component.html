@@ -1,76 +1,60 @@
-<div class="layout">
-  <app-sidebar
-    [nome]="nome"
-    [subtitulo]="subtitulo"
-    [itens]="[
-      { label: 'Atendimentos', rota: '/atendente/home' },
-      { label: 'Configurações', rota: '/atendente/configuracoes' },
-    ]"
-    rotaLogout="/login"
-  />
-
-  <main class="conteudo">
-    <app-page-header
-      acaoLabel="Novo agendamento"
-      acaoRota="/atendente/novo-agendamento"
-    />
-
+<header class="topo-pagina">
+  <div>
     <h1>Atendimentos</h1>
-    <p class="subtitulo">Todas as consultas do hospital na data selecionada.</p>
+    <p>Todas as consultas da unidade na data selecionada.</p>
+  </div>
+  <div class="topo-acoes">
+    <a class="btn btn-primario" routerLink="/atendente/novo-agendamento">Novo agendamento</a>
+  </div>
+</header>
 
-    <section class="filtros" appReveal>
-      <div class="campo campo-dia">
-        <label>Data</label>
-        <app-seletor-dia [valor]="dataSelecionada" (escolher)="selecionarData($event)" />
-      </div>
-      <div class="campo campo-grande">
-        <label for="filtro-busca">Buscar paciente</label>
-        <input id="filtro-busca" class="input" type="text" placeholder="Nome do paciente"
-               [(ngModel)]="busca" />
-      </div>
-      <div class="campo">
-        <label for="filtro-situacao">Situação</label>
-        <select id="filtro-situacao" class="input" [(ngModel)]="situacao">
-          <option value="">Todas</option>
-          <option value="AGENDADO">Agendada</option>
-          <option value="CONFIRMADO">Confirmada</option>
-          <option value="EM_ESPERA">Em espera</option>
-          <option value="CONCLUIDO">Concluída</option>
-          <option value="CANCELADO">Cancelada</option>
-        </select>
-      </div>
-    </section>
+<section class="stats" aria-label="Resumo do dia">
+  <app-stat-card [valor]="'' + consultas.length" label="Consultas no dia" />
+  <app-stat-card [valor]="'' + totalAgendadas" label="Em andamento ou agendadas" />
+  <app-stat-card [valor]="proximoHorario" label="Próximo horário" />
+</section>
 
-    <div class="stats">
-      <app-stat-card appReveal [appRevealDelay]="0"   icone="📅" [valor]="'' + consultas.length" label="consultas no dia" />
-      <app-stat-card appReveal [appRevealDelay]="80"  icone="✓" [valor]="'' + totalAgendadas" label="agendadas" />
-      <app-stat-card appReveal [appRevealDelay]="160" icone="⏱" [valor]="proximoHorario" label="próximo horário" />
-    </div>
+<section class="filtros form" aria-label="Filtros">
+  <div class="campo campo-dia">
+    <span>Data</span>
+    <app-seletor-dia [valor]="dataSelecionada" (escolher)="selecionarData($event)" />
+  </div>
+  <label class="campo campo-largo" for="filtro-busca">Buscar paciente
+    <input id="filtro-busca" type="text" placeholder="Nome do paciente" [(ngModel)]="busca" />
+  </label>
+  <label class="campo" for="filtro-situacao">Situação
+    <select id="filtro-situacao" [(ngModel)]="situacao">
+      <option value="">Todas</option>
+      <option value="AGENDADO">Agendada</option>
+      <option value="CONFIRMADO">Confirmada</option>
+      <option value="EM_ESPERA">Em espera</option>
+      <option value="CONCLUIDO">Concluída</option>
+      <option value="CANCELADO">Cancelada</option>
+    </select>
+  </label>
+</section>
 
-    <div class="lista">
-      <div class="lista-cabecalho">
-        <span>Agenda de {{ dataFormatada }}</span>
-        <a class="exportar">Exportar lista</a>
-      </div>
+<section class="lista">
+  <div class="lista-topo">
+    <h2>Agenda de {{ dataFormatada }}</h2>
+    <span>{{ consultasFiltradas.length }} {{ consultasFiltradas.length === 1 ? 'consulta' : 'consultas' }}</span>
+  </div>
 
-      @if (carregando) {
-        <p class="vazio">Carregando...</p>
-      } @else if (erro) {
-        <p class="erro" role="alert">{{ erro }}</p>
-      } @else {
-        @for (c of consultasFiltradas; track c.id; let i = $index) {
-          <app-consulta-row
-            appReveal [appRevealDelay]="i * 60"
-            [horario]="c.horario"
-            [nome]="c.nomePaciente"
-            [detalhe]="c.detalhe"
-            [status]="statusParaBadge(c.status)"
-            [statusTexto]="statusTexto(c.status)"
-          />
-        } @empty {
-          <p class="vazio">Nenhum atendimento encontrado.</p>
-        }
-      }
-    </div>
-  </main>
-</div>
+  @if (carregando) {
+    <p class="vazio">Carregando…</p>
+  } @else if (erro) {
+    <p class="vazio" role="alert">{{ erro }}</p>
+  } @else {
+    @for (c of consultasFiltradas; track c.id) {
+      <app-consulta-row
+        [horario]="c.horario"
+        [nome]="c.nomePaciente"
+        [detalhe]="c.detalhe"
+        [status]="statusParaBadge(c.status)"
+        [statusTexto]="statusTexto(c.status)"
+      />
+    } @empty {
+      <p class="vazio">Nenhum atendimento encontrado.</p>
+    }
+  }
+</section>

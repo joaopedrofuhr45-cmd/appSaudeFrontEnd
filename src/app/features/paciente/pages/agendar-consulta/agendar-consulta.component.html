@@ -1,51 +1,68 @@
-<app-page-header acaoLabel="Nova consulta" acaoRota="/paciente/agendar-consulta" />
-<section class="cabecalho-pagina">
-  <h1>Agendar consulta</h1>
-  <p>Escolha a especialidade, o profissional e o melhor horário para atendimento.</p>
-</section>
+<header class="topo-pagina">
+  <div>
+    <h1>Agendar consulta</h1>
+    <p>Escolha a especialidade, o profissional e o melhor horário para o atendimento.</p>
+  </div>
+</header>
 
-<form class="painel formulario" [formGroup]="formulario" (ngSubmit)="solicitar()">
-  <label>Especialidade
-    <select formControlName="especialidade" (change)="carregarMedicos()" [disabled]="carregandoOpcoes">
-      <option value="">Selecione uma especialidade</option>
-      @for (especialidade of especialidades; track especialidade) {
-        <option [value]="especialidade">{{ especialidade }}</option>
-      }
-    </select>
-  </label>
+<form class="colunas form" [formGroup]="formulario" (ngSubmit)="solicitar()">
+  <div class="coluna-principal">
+    <section class="card">
+      <span class="passo">1. Especialidade e profissional</span>
+      <div class="grade-form">
+        <label>Especialidade
+          <select formControlName="especialidade" (change)="carregarMedicos()" [disabled]="carregandoOpcoes">
+            <option value="">Selecione uma especialidade</option>
+            @for (especialidade of especialidades; track especialidade) {
+              <option [value]="especialidade">{{ especialidade }}</option>
+            }
+          </select>
+        </label>
+        <label>Médico
+          <select formControlName="medico">
+            <option [ngValue]="null">Selecione um médico</option>
+            @for (medico of medicos; track medico.id) {
+              <option [ngValue]="medico.id">{{ medico.nome }}</option>
+            }
+          </select>
+        </label>
+      </div>
+    </section>
 
-  <label>Médico
-    <select formControlName="medico">
-      <option value="">Selecione um médico</option>
-      @for (medico of medicos; track medico.id) {
-        <option [value]="medico.id">{{ medico.nome }}</option>
-      }
-    </select>
-  </label>
+    <section class="card">
+      <span class="passo">2. Data</span>
+      <app-seletor-dia
+        [valor]="formulario.controls.data.value ?? ''"
+        [minimo]="hoje"
+        (escolher)="escolherDia($event)" />
+    </section>
 
-  <div class="bloco">
-    <span>Data</span>
-    <app-seletor-dia
-      [valor]="formulario.controls.data.value ?? ''"
-      [minimo]="hoje"
-      (escolher)="escolherDia($event)" />
+    <section class="card">
+      <span class="passo">3. Horário</span>
+      <app-seletor-horario
+        [data]="formulario.controls.data.value ?? ''"
+        [valor]="formulario.controls.horario.value ?? ''"
+        (escolher)="formulario.controls.horario.setValue($event)" />
+    </section>
+
+    <section class="card">
+      <label>Observação (opcional)
+        <textarea rows="3" formControlName="observacao" placeholder="Descreva rapidamente o motivo da consulta"></textarea>
+      </label>
+    </section>
   </div>
 
-  <div class="bloco">
-    <span>Horário</span>
-    <app-seletor-horario
-      [data]="formulario.controls.data.value ?? ''"
-      [valor]="formulario.controls.horario.value ?? ''"
-      (escolher)="formulario.controls.horario.setValue($event)" />
-  </div>
-
-  <label class="observacao">Observação
-    <textarea rows="3" formControlName="observacao" placeholder="Descreva rapidamente o motivo da consulta"></textarea>
-  </label>
-
-  @if (mensagem) { <p class="mensagem" role="status">{{ mensagem }}</p> }
-
-  <button class="solicitar" type="submit" [disabled]="enviando || carregandoOpcoes">
-    {{ enviando ? 'Enviando…' : '▣ Solicitar agendamento' }}
-  </button>
+  <aside class="card lateral">
+    <h2>Resumo</h2>
+    <dl class="resumo">
+      <div><dt>Especialidade</dt><dd>{{ formulario.controls.especialidade.value || '—' }}</dd></div>
+      <div><dt>Profissional</dt><dd>{{ medicoSelecionado || '—' }}</dd></div>
+      <div><dt>Data</dt><dd>{{ dataFormatada || '—' }}</dd></div>
+      <div><dt>Horário</dt><dd>{{ formulario.controls.horario.value || '—' }}</dd></div>
+    </dl>
+    @if (mensagem) { <p class="mensagem" role="status">{{ mensagem }}</p> }
+    <button class="btn btn-primario btn-bloco" type="submit" [disabled]="enviando || carregandoOpcoes">
+      {{ enviando ? 'Enviando…' : 'Solicitar agendamento' }}
+    </button>
+  </aside>
 </form>

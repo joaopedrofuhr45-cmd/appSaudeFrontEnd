@@ -1,38 +1,42 @@
-<div class="layout">
-  <app-sidebar nome="Médico" subtitulo="Área médica"
-    [itens]="[{label:'Consultas do dia',rota:'/medico/dashboard'},{label:'Configurações',rota:'/medico/configuracoes'}]"
-    rotaLogout="/login" />
-  <main class="conteudo">
-    <app-page-header rotaVoltar="/medico/dashboard" textoVoltar="Voltar para consultas do dia" />
-    @if (carregando) { <p>Carregando atendimento...</p> }
-    @if (erro) { <p class="erro">{{ erro }}</p> }
-    @if (consulta) {
-      <div class="titulo">
-        <div><h1>Atendimento de {{ consulta.paciente }}</h1><p>Registre a evolução e finalize quando terminar a consulta.</p></div>
-        <span>{{ consulta.dataHora | date:'dd/MM/yyyy HH:mm' }}</span>
-      </div>
-      <div class="colunas">
-        <section class="card">
-          <h2>Prontuário</h2>
-          <label>Observações<textarea [(ngModel)]="observacao" rows="10" placeholder="Digite suas observações do atendimento..."></textarea></label>
-        </section>
-        <aside class="card">
-          <h2>{{ consulta.paciente }}</h2>
-          <dl>
-            <dt>Médico</dt><dd>{{ consulta.medico }}</dd>
-            <dt>Especialidade</dt><dd>{{ consulta.especialidade }}</dd>
-            <dt>Tipo</dt><dd>{{ consulta.tipoConsulta }}</dd>
-            <dt>Situação</dt><dd>{{ consulta.status }}</dd>
-          </dl>
-          @if (consulta.status !== 'CONCLUIDO' && consulta.status !== 'CANCELADO') {
-            <button class="primario" [disabled]="finalizando" (click)="finalizar()">
-              {{ finalizando ? 'Finalizando...' : 'Finalizar consulta' }}
-            </button>
-          } @else {
-            <p>Consulta finalizada.</p>
-          }
-        </aside>
-      </div>
-    }
-  </main>
+<div>
+  <a class="voltar" [routerLink]="['/medico/consulta', id]">← Voltar para os dados da consulta</a>
 </div>
+
+@if (carregando) { <p class="estado">Carregando atendimento…</p> }
+@if (erro) { <p class="erro" role="alert">{{ erro }}</p> }
+
+@if (consulta) {
+  <header class="topo-pagina">
+    <div>
+      <span class="rotulo">Atendimento</span>
+      <h1>{{ consulta.paciente }}</h1>
+      <p>{{ consulta.dataHora | date:'dd/MM/yyyy HH:mm' }} · registre a evolução e finalize ao terminar.</p>
+    </div>
+  </header>
+
+  <div class="colunas">
+    <section class="card form">
+      <h2>Prontuário</h2>
+      <label>Observações
+        <textarea [(ngModel)]="observacao" rows="12" placeholder="Digite suas observações do atendimento…"></textarea>
+      </label>
+    </section>
+
+    <aside class="card lateral">
+      <h2>Resumo</h2>
+      <dl class="resumo">
+        <div><dt>Médico</dt><dd>{{ consulta.medico }}</dd></div>
+        <div><dt>Especialidade</dt><dd>{{ consulta.especialidade }}</dd></div>
+        <div><dt>Tipo</dt><dd>{{ consulta.tipoConsulta }}</dd></div>
+        <div><dt>Situação</dt><dd>{{ statusTexto(consulta.status) }}</dd></div>
+      </dl>
+      @if (consulta.status !== 'CONCLUIDO' && consulta.status !== 'CANCELADO') {
+        <button type="button" class="btn btn-primario btn-bloco" [disabled]="finalizando" (click)="finalizar()">
+          {{ finalizando ? 'Finalizando…' : 'Finalizar consulta' }}
+        </button>
+      } @else {
+        <p class="estado">Consulta encerrada.</p>
+      }
+    </aside>
+  </div>
+}

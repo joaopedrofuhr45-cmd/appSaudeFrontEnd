@@ -19,14 +19,15 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
     }
   `,
   styles: [`
-    .aviso { margin: 0; font-size: 12px; color: var(--cor-texto-secundario); }
-    .periodo { margin: 10px 0 6px; font-size: 12px; font-weight: 600; color: var(--cor-texto-secundario); }
-    .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; }
-    .slot { height: 38px; border: 1px solid var(--cor-borda); border-radius: 10px; background: #fff;
-            font: inherit; font-size: 13px; cursor: pointer; transition: all .15s var(--ease); }
-    .slot:hover:not(:disabled) { border-color: var(--cor-primaria); background: var(--cor-superficie); }
+    .aviso { margin: 0; font-size: 14px; color: var(--cor-texto-secundario); }
+    .periodo { margin: 14px 0 8px; font-size: 14px; font-weight: 600; color: var(--cor-texto-secundario); }
+    .periodo:first-child { margin-top: 0; }
+    .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+    .slot { min-height: 44px; border: 1px solid var(--cor-borda-forte); border-radius: 10px; background: var(--cor-card); color: var(--cor-texto);
+            font: inherit; font-size: 15px; cursor: pointer; }
+    .slot:hover:not(:disabled) { border-color: var(--cor-primaria-media); }
     .slot.ativo { background: var(--cor-primaria); border-color: var(--cor-primaria); color: #fff; }
-    .slot:disabled { opacity: .35; cursor: not-allowed; }
+    .slot:disabled { opacity: .4; cursor: not-allowed; }
   `],
 })
 export class SeletorHorarioComponent {

@@ -1,13 +1,11 @@
 import { Component, OnInit, ViewChild, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs';
-import { SidebarComponent } from '@shared/ui/sidebar/sidebar.component';
 import { AvatarUploadComponent } from '@shared/ui/avatar-upload/avatar-upload.component';
 import { AlterarSenhaComponent } from '@shared/ui/alterar-senha/alterar-senha.component';
-import { PageHeaderComponent } from '@shared/ui/page-header/page-header.component';
 import { AtendenteService } from '@features/atendente/services/atendente.service';
 
-@Component({selector:'app-configuracoes-atendente',standalone:true,imports:[FormsModule,SidebarComponent,PageHeaderComponent,AvatarUploadComponent,AlterarSenhaComponent],templateUrl:'./configuracoes-atendente.component.html',styleUrl:'./configuracoes-atendente.component.css'})
+@Component({selector:'app-configuracoes-atendente',standalone:true,imports:[FormsModule,AvatarUploadComponent,AlterarSenhaComponent],templateUrl: './configuracoes-atendente.component.html' })
 export class ConfiguracoesAtendenteComponent implements OnInit {
  private readonly service=inject(AtendenteService);
  nome=''; email=''; telefone=''; setor=''; fotoUrl:string|null|undefined=null;erroSenha='';   mensagem=''; erro=''; salvando=false; salvandoSenha=false; carregando=true;

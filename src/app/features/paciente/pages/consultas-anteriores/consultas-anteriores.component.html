@@ -1,21 +1,47 @@
-<app-page-header acaoLabel="Nova consulta" acaoRota="/paciente/agendar-consulta" />
-<section class="titulo"><h1>Consultas anteriores</h1><p>Atendimentos já realizados, com médico, especialidade e situação.</p></section>
-<section class="painel filtros">
-  <label class="busca">Buscar<input [(ngModel)]="busca" placeholder="⌕ Médico ou especialidade" /></label>
-  <label>Período<select [(ngModel)]="periodo"><option>Últimos 12 meses</option><option>Últimos 6 meses</option><option>Últimos 30 dias</option></select></label>
-  <label>Situação<select [(ngModel)]="situacao"><option>Todas</option><option>Concluída</option><option>Cancelada</option><option>Agendada</option><option>Confirmada</option><option>Pendente</option></select></label>
+<header class="topo-pagina">
+  <div>
+    <h1>Consultas anteriores</h1>
+    <p>Atendimentos já realizados, com médico, especialidade e situação.</p>
+  </div>
+  <div class="topo-acoes">
+    <a class="btn btn-primario" routerLink="/paciente/agendar-consulta">Nova consulta</a>
+  </div>
+</header>
+
+<section class="filtros form" aria-label="Filtros">
+  <label class="campo campo-largo">Buscar
+    <input [(ngModel)]="busca" placeholder="Médico ou especialidade" />
+  </label>
+  <label class="campo">Período
+    <select [(ngModel)]="periodo">
+      <option>Últimos 12 meses</option>
+      <option>Últimos 6 meses</option>
+      <option>Últimos 30 dias</option>
+    </select>
+  </label>
+  <div class="chips campo-dia" role="group" aria-label="Situação">
+    @for (opcao of situacoes; track opcao) {
+      <button type="button" class="chip" [class.ativo]="situacao === opcao" [attr.aria-pressed]="situacao === opcao" (click)="situacao = opcao">{{ opcao }}</button>
+    }
+  </div>
 </section>
-<section class="painel resultados">
-  <div class="cabecalho"><strong>{{ filtradas.length }} consultas encontradas</strong><button type="button" (click)="busca = ''; situacao = 'Todas'">Baixar histórico</button></div>
+
+<section class="lista">
+  <div class="lista-topo">
+    <strong>{{ filtradas.length }} {{ filtradas.length === 1 ? 'consulta encontrada' : 'consultas encontradas' }}</strong>
+  </div>
   @if (carregando) { <p class="vazio">Carregando consultas…</p> }
-  @if (erro) { <p class="vazio erro">{{ erro }}</p> }
+  @if (erro) { <p class="vazio">{{ erro }}</p> }
   @for (consulta of filtradas; track consulta.id) {
-    <a class="link-consulta" [routerLink]="['/paciente/consulta', consulta.id]">
-      <article class="consulta" [class]="classe(consulta.status)">
-        <strong class="horario">{{ horario(consulta.dataHora) }}</strong><div class="detalhe"><strong>{{ consulta.medico }}</strong><span>{{ consulta.especialidade }} · {{ consulta.dataHora | date:'dd/MM/yyyy' }}</span></div>
-        <app-status-badge [status]="statusParaBadge(consulta.status)" [texto]="statusTexto(consulta.status)" />
-        <span class="chevron">›</span>
-      </article>
+    <a class="linha-link" [routerLink]="['/paciente/consulta', consulta.id]">
+      <app-consulta-row
+        [horario]="horario(consulta.dataHora)"
+        [nome]="consulta.medico"
+        [detalhe]="consulta.especialidade + ' · ' + (consulta.dataHora | date:'dd/MM/yyyy')"
+        [status]="statusParaBadge(consulta.status)"
+        [statusTexto]="statusTexto(consulta.status)" />
     </a>
-  } @empty { <p class="vazio">Nenhuma consulta corresponde aos filtros.</p> }
+  } @empty {
+    @if (!carregando && !erro) { <p class="vazio">Nenhuma consulta corresponde aos filtros.</p> }
+  }
 </section>

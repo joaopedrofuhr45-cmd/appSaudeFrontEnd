@@ -1,10 +1,8 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize } from 'rxjs';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
-import { SidebarComponent } from '@shared/ui/sidebar/sidebar.component';
-import { PageHeaderComponent } from '@shared/ui/page-header/page-header.component';
 import { ConsultaService } from '@features/consulta/services/consulta.service';
 import { MedicoOpcao, PacienteOpcao } from '@features/consulta/models/consulta.model';
 import { SeletorHorarioComponent } from '@features/consulta/components/seletor-horario/seletor-de-horario.component';
@@ -12,7 +10,7 @@ import { SeletorHorarioComponent } from '@features/consulta/components/seletor-h
 @Component({
   selector: 'app-novo-agendamento',
   standalone: true,
-  imports: [ReactiveFormsModule, FormsModule, SidebarComponent, PageHeaderComponent, SeletorHorarioComponent],
+  imports: [ReactiveFormsModule, FormsModule, RouterLink, SeletorHorarioComponent],
   templateUrl: './novo-agendamento.component.html',
   styleUrl: './novo-agendamento.component.css',
 })

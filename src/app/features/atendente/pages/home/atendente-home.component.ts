@@ -1,11 +1,9 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { SidebarComponent } from '@shared/ui/sidebar/sidebar.component';
-import { PageHeaderComponent } from '@shared/ui/page-header/page-header.component';
+import { RouterLink } from '@angular/router';
 import { StatCardComponent } from '@shared/ui/stat-card/stat-card.component';
 import { ConsultaRowComponent } from '@features/consulta/components/consulta-row/consulta-row.component';
 import { SeletorDiaComponent } from '@features/consulta/components/seletor-dia/seletor-dia.component';
-import { RevealDirective } from '@shared/ui/reveal/reveal.component';
 import { ConsultaService } from '@features/consulta/services/consulta.service';
 import { Consulta, StatusConsulta } from '@features/consulta/models/consulta.model';
 import { StatusConsulta as StatusBadge } from '@features/consulta/components/status-badge/status-badge.component';
@@ -16,18 +14,8 @@ const STATUS_ATIVOS: StatusConsulta[] = ['AGENDADO', 'CONFIRMADO', 'EM_ESPERA'];
 @Component({
   selector: 'app-atendente-home',
   standalone: true,
-  imports: [
-    FormsModule,
-    SidebarComponent,
-    PageHeaderComponent,
-    StatCardComponent,
-    ConsultaRowComponent,
-    SeletorDiaComponent,
-    RevealDirective,
-  ],
-  templateUrl: './atendente-home.component.html',
-  styleUrl: './atendente-home.component.css',
-})
+  imports: [FormsModule, RouterLink, StatCardComponent, ConsultaRowComponent, SeletorDiaComponent],
+  templateUrl: './atendente-home.component.html' })
 export class AtendenteHomeComponent implements OnInit {
   private readonly consultaService = inject(ConsultaService);
   private readonly perfilService = inject(AtendenteService);

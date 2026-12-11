@@ -1,3 +1,5 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { provideRouter } from '@angular/router';
@@ -12,7 +14,7 @@ describe('ConfiguracoesPacienteComponent', () => {
     paciente.obterMeuPerfil.and.returnValue(of({ nome: 'Ana', email: 'ana@example.com', telefone: '11999990000' }));
     paciente.atualizarPerfil.and.returnValue(of({ nome: 'Ana', email: 'ana@example.com', telefone: '11999990000' }));
     paciente.alterarSenha.and.returnValue(of(void 0));
-    await TestBed.configureTestingModule({ imports: [ConfiguracoesPacienteComponent], providers: [provideRouter([]), { provide: PacienteService, useValue: paciente }] }).compileComponents();
+    await TestBed.configureTestingModule({ imports: [ConfiguracoesPacienteComponent], providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting(), { provide: PacienteService, useValue: paciente }] }).compileComponents();
     fixture = TestBed.createComponent(ConfiguracoesPacienteComponent);
     fixture.detectChanges();
   });
@@ -26,10 +28,9 @@ describe('ConfiguracoesPacienteComponent', () => {
     expect(paciente.atualizarPerfil).toHaveBeenCalled();
     expect(fixture.componentInstance.mensagemDados).toBe('Dados atualizados.');
   });
-  it('checks password confirmation before changing a password', () => {
-    fixture.componentInstance.senha.setValue({ atual: 'old-pass', nova: 'new-pass-123', confirmar: 'different' });
-    fixture.componentInstance.salvarSenha();
-    expect(paciente.alterarSenha).not.toHaveBeenCalled();
-    expect(fixture.componentInstance.mensagemSenha).toContain('confirmação');
+  it('changes the password with the new value only', () => {
+    fixture.componentInstance.salvarSenha('new-pass-123');
+    expect(paciente.alterarSenha).toHaveBeenCalledWith({ novaSenha: 'new-pass-123' });
+    expect(fixture.componentInstance.mensagemSenha).toBe('Senha atualizada.');
   });
 });

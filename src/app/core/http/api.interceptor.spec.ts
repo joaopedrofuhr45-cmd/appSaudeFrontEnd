@@ -53,14 +53,14 @@ describe('apiInterceptor', () => {
     req.flush({});
   });
 
-  it('redireciona para o menu inicial quando a sessão expira (401 fora de /auth)', () => {
+  it('redireciona para o login quando a sessão expira (401 fora de /auth)', () => {
     http.get(`${apiBase}/consultas`).subscribe({ error: () => undefined });
 
     httpMock
       .expectOne(`${apiBase}/consultas`)
       .flush(null, { status: 401, statusText: 'Unauthorized' });
 
-    expect(router.navigate).toHaveBeenCalledWith(['/menu-inicial']);
+    expect(router.navigate).toHaveBeenCalledWith(['/login']);
   });
 
   it('não redireciona em 401 das rotas /auth (o login trata sozinho)', () => {

@@ -1,29 +1,22 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { ConsultaService } from '@features/consulta/services/consulta.service';
 import { PacienteService } from '@features/paciente/services/paciente.service';
 import { ConsultaPaciente } from '@features/consulta/models/consulta.model';
 import { StatusConsulta } from '@features/consulta/components/status-badge/status-badge.component';
-import { PageHeaderComponent } from '@shared/ui/page-header/page-header.component';
 import { StatCardComponent } from '@shared/ui/stat-card/stat-card.component';
 import { ConsultaRowComponent } from '@features/consulta/components/consulta-row/consulta-row.component';
-import { RevealDirective } from '@shared/ui/reveal/reveal.component';
 
 
 @Component({
   selector: 'app-paciente-home',
   standalone: true,
-  imports: [CommonModule, PageHeaderComponent, StatCardComponent, ConsultaRowComponent, RouterLink, RevealDirective],
-  templateUrl: './paciente-home.component.html',
-  styleUrl: './paciente-home.component.css',
-})
+  imports: [CommonModule, StatCardComponent, ConsultaRowComponent, RouterLink],
+  templateUrl: './paciente-home.component.html' })
 export class PacienteHomeComponent implements OnInit {
-  private readonly consultaService = inject(ConsultaService);
   private readonly pacienteService = inject(PacienteService);
 
   consultas: ConsultaPaciente[] = [];
-  especialidades: string[] = [];
   carregando = true;
   erro = '';
 
@@ -36,15 +29,6 @@ export class PacienteHomeComponent implements OnInit {
       error: () => {
         this.erro = 'Não foi possível carregar suas consultas.';
         this.carregando = false;
-      },
-    });
-
-    this.consultaService.listarEspecialidades().subscribe({
-      next: (dados) => {
-        this.especialidades = dados;
-      },
-      error: () => {
-        this.especialidades = [];
       },
     });
   }

@@ -11,7 +11,7 @@ export const roleGuard: CanActivateFn = (route) => {
   return auth.me().pipe(
     map(me => roles.length === 0 || roles.includes(me.role)
       ? true
-      : router.createUrlTree(['/menu-inicial'])),
-    catchError(() => of(router.createUrlTree(['/menu-inicial'])))
+      : router.createUrlTree(['/login'])),
+    catchError(() => of(router.createUrlTree(['/login'])))
   );
 };

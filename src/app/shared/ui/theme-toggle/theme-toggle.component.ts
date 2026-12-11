@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, Input, inject } from '@angular/core';
 import { ThemeService } from './theme.service';
 
 @Component({
@@ -9,4 +9,6 @@ import { ThemeService } from './theme.service';
 })
 export class ThemeToggleComponent {
   readonly theme = inject(ThemeService);
+  /** Mostra o texto "Tema escuro/claro" ao lado do ícone. */
+  @Input() comRotulo = false;
 }

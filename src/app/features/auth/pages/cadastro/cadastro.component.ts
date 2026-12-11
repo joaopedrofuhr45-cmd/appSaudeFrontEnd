@@ -8,13 +8,14 @@ import { finalize } from 'rxjs';
 import {CadastroService} from '@features/auth/services/cadastro.service';
 import { CadastroRequest } from '@features/auth/models/cadastro-request';
 import { AuthService } from '@core/auth/services/auth.service';
-import { Router } from '@angular/router';
+import { ThemeToggleComponent } from '@shared/ui/theme-toggle/theme-toggle.component';
+import { Router, RouterLink } from '@angular/router';
 import { renderGoogleIdentityButton } from '@core/auth/services/google-identity';
 
 @Component({
   selector: 'app-cadastro-paciente',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, ThemeToggleComponent],
   templateUrl: './cadastro.component.html',
   styleUrl: './cadastro.component.css',
 })
@@ -72,13 +73,7 @@ export class CadastroPacienteComponent implements AfterViewInit {
     this.cadastroService.cadastrar(this.cadastroForm.value as CadastroRequest)
       .pipe(finalize(() => (this.enviando = false)))
       .subscribe({
-        next: () => {
-          document.cookie = `cadastro_email=${encodeURIComponent(
-            this.cadastroForm.get('email')?.value || '',
-          )}; path=/`;
-
-          window.location.href = '/login-paciente';
-        },
+        next: () => this.entrarAposCadastro(),
         error: (erro: HttpErrorResponse) => {
           this.mensagem =
             erro.error?.message ||
@@ -86,6 +81,15 @@ export class CadastroPacienteComponent implements AfterViewInit {
             'Não foi possível concluir o cadastro.';
         },
       });
+  }
+
+  /** Conta criada: já entra direto no dashboard do paciente (se falhar, cai no login). */
+  private entrarAposCadastro(): void {
+    const { email, senha } = this.cadastroForm.getRawValue();
+    this.authService.login({ email: email ?? '', senha: senha ?? '' }).subscribe({
+      next: () => this.router.navigate(['/paciente/dashboard']),
+      error: () => this.router.navigate(['/login']),
+    });
   }
 
   private entrarComGoogle(credential: string): void {

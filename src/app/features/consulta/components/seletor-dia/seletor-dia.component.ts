@@ -30,27 +30,26 @@ interface Dia {
   `,
   styles: [`
     :host { display: block; }
-    .topo { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .mes { flex: 1; text-align: center; font-size: 13px; font-weight: 600; text-transform: capitalize; color: var(--cor-texto); }
-    .nav { width: 34px; height: 34px; border: 1px solid var(--cor-borda); border-radius: 10px; background: #fff;
-           font-size: 18px; line-height: 1; color: var(--cor-texto-secundario); cursor: pointer;
-           transition: all .15s var(--ease); }
-    .nav:hover { border-color: var(--cor-primaria); color: var(--cor-primaria); background: var(--cor-superficie); }
-    .hoje-btn { height: 34px; padding: 0 14px; border: 1px solid var(--cor-primaria); border-radius: 10px; background: transparent;
-                font: inherit; font-size: 12px; font-weight: 600; color: var(--cor-primaria); cursor: pointer;
-                transition: all .15s var(--ease); }
-    .hoje-btn:hover { background: var(--cor-primaria); color: #fff; }
+    .topo { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .mes { flex: 1; text-align: center; font-size: 15px; font-weight: 600; color: var(--cor-texto); }
+    .mes::first-letter { text-transform: uppercase; }
+    .nav { width: 40px; height: 40px; border: 1px solid var(--cor-borda-forte); border-radius: 10px; background: var(--cor-card);
+           font-size: 20px; line-height: 1; color: var(--cor-texto-secundario); cursor: pointer; }
+    .nav:hover { border-color: var(--cor-primaria-media); color: var(--cor-link); }
+    .hoje-btn { height: 40px; padding: 0 16px; border: 1px solid var(--cor-borda-forte); border-radius: 10px; background: var(--cor-card);
+                font: inherit; font-size: 14px; font-weight: 600; color: var(--cor-link); cursor: pointer; }
+    .hoje-btn:hover { background: var(--cor-primaria-clara); }
     .dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
-    .dia { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 62px;
-           border: 1px solid var(--cor-borda); border-radius: 12px; background: #fff; font: inherit; cursor: pointer;
-           transition: all .15s var(--ease); }
-    .dia:hover:not(:disabled) { border-color: var(--cor-primaria); background: var(--cor-superficie); }
-    .semana { font-size: 11px; font-weight: 500; text-transform: capitalize; color: var(--cor-texto-secundario); }
-    .numero { font-size: 17px; font-weight: 600; color: var(--cor-texto); }
-    .dia.eh-hoje .numero { color: var(--cor-primaria); }
+    .dia { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 64px;
+           border: 1px solid var(--cor-borda-forte); border-radius: 12px; background: var(--cor-card); font: inherit; cursor: pointer; }
+    .dia:hover:not(:disabled) { border-color: var(--cor-primaria-media); }
+    .semana { font-size: 13px; font-weight: 500; text-transform: capitalize; color: var(--cor-texto-secundario); }
+    .numero { font-size: 18px; font-weight: 650; color: var(--cor-texto); }
+    .dia.eh-hoje .numero { color: var(--cor-link); }
     .dia.ativo { background: var(--cor-primaria); border-color: var(--cor-primaria); }
     .dia.ativo .semana, .dia.ativo .numero { color: #fff; }
-    .dia:disabled { opacity: .35; cursor: not-allowed; }
+    .dia:disabled { opacity: .4; cursor: not-allowed; }
+    @media (max-width: 480px) { .dias { gap: 4px; } .dia { min-height: 58px; border-radius: 10px; } .numero { font-size: 16px; } }
   `],
 })
 export class SeletorDiaComponent implements OnChanges {

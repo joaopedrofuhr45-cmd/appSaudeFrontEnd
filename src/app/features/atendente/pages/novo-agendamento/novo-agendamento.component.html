@@ -1,39 +1,31 @@
-<div class="layout">
-  <app-sidebar
-    nome="Camila Reis"
-    subtitulo="Atendente · Recepção"
-    [itens]="[
-      { label: 'Atendimentos', rota: '/atendente/home' },
-      { label: 'Configurações', rota: '/atendente/configuracoes' }
-    ]"
-    rotaLogout="/login"
-  />
+<header class="topo-pagina">
+  <div>
+    <a class="voltar" routerLink="/atendente/home">← Voltar para atendimentos</a>
+    <h1>Novo agendamento</h1>
+    <p>Preencha os dados abaixo para agendar uma nova consulta.</p>
+  </div>
+</header>
 
-  <main class="conteudo">
-    <app-page-header />
-
-    <section class="cabecalho">
-      <h1>Novo agendamento</h1>
-      <p>Preencha os dados abaixo para agendar uma nova consulta.</p>
-    </section>
-
-    <form class="card" [formGroup]="formulario" (ngSubmit)="confirmar()">
-      <div class="grid">
-        <label class="campo campo-largo">
-          <span>Paciente</span>
-          <input type="text" [ngModel]="buscaPaciente" (ngModelChange)="buscaPaciente=$event; buscarPaciente()" [ngModelOptions]="{standalone:true}" placeholder="Buscar paciente pelo nome" />
+<form class="colunas form" [formGroup]="formulario" (ngSubmit)="confirmar()">
+  <div class="coluna-principal">
+    <section class="card">
+      <span class="passo">1. Paciente e consulta</span>
+      <div class="grade-form">
+        <div class="campo span-2 campo-busca">
+          <label for="busca-paciente">Paciente</label>
+          <input id="busca-paciente" type="text" [ngModel]="buscaPaciente" (ngModelChange)="buscaPaciente = $event; buscarPaciente()"
+                 [ngModelOptions]="{ standalone: true }" placeholder="Buscar paciente pelo nome" autocomplete="off" />
           @if (pacientes.length) {
-            <div class="opcoes-paciente">
+            <div class="opcoes-paciente" role="listbox">
               @for (paciente of pacientes; track paciente.id) {
-                <button type="button" (click)="selecionarPaciente(paciente)">{{ paciente.nome }}</button>
+                <button type="button" role="option" (click)="selecionarPaciente(paciente)">{{ paciente.nome }}</button>
               }
             </div>
           }
-          <small>Selecione um paciente da lista.</small>
-        </label>
+          <small>Digite ao menos 2 letras e selecione o paciente na lista.</small>
+        </div>
 
-        <label class="campo">
-          <span>Tipo de consulta</span>
+        <label>Tipo de consulta
           <select formControlName="tipoConsulta" (change)="carregarMedicos()">
             <option value="">Selecionar</option>
             @for (especialidade of especialidades; track especialidade) {
@@ -42,8 +34,7 @@
           </select>
         </label>
 
-        <label class="campo">
-          <span>Profissional</span>
+        <label>Profissional
           <select formControlName="medicoId">
             <option [ngValue]="null">Selecionar profissional</option>
             @for (medico of medicos; track medico.id) {
@@ -52,8 +43,7 @@
           </select>
         </label>
 
-        <label class="campo">
-          <span>Unidade / Teleconsulta</span>
+        <label>Unidade / Teleconsulta
           <select formControlName="unidade">
             <option value="">Selecionar unidade</option>
             <option value="Centro">Centro</option>
@@ -61,43 +51,47 @@
           </select>
         </label>
 
-        <label class="campo">
-          <span>Data</span>
-          <input type="date" formControlName="data" [min]="hoje"
-                 (change)="formulario.controls.horario.reset('')" />
-        </label>
-
-        <div class="campo campo-largo">
-          <span>Horário</span>
-          <app-seletor-horario
-            [data]="formulario.controls.data.value ?? ''"
-            [valor]="formulario.controls.horario.value ?? ''"
-            (escolher)="formulario.controls.horario.setValue($event)" />
-        </div>
-
-        <label class="campo">
-          <span>Situação</span>
+        <label>Situação
           <select formControlName="situacao">
             <option value="AGENDADO">Agendado</option>
           </select>
         </label>
-
-        <label class="campo campo-largo">
-          <span>Observações</span>
-          <textarea formControlName="observacao" placeholder="Adicione informações relevantes sobre a consulta"></textarea>
-        </label>
       </div>
+    </section>
 
-      @if (mensagem) {
-        <p class="mensagem">{{ mensagem }}</p>
-      }
-
-      <div class="acoes">
-        <button type="button" class="secundario" (click)="cancelar()">Cancelar</button>
-        <button type="submit" class="primario" [disabled]="carregando || carregandoOpcoes">
-          {{ carregando ? 'Confirmando...' : 'Confirmar agendamento' }}
-        </button>
+    <section class="card">
+      <span class="passo">2. Data e horário</span>
+      <label>Data
+        <input type="date" formControlName="data" [min]="hoje" (change)="formulario.controls.horario.reset('')" />
+      </label>
+      <div class="bloco-horario">
+        <span class="passo">Horário</span>
+        <app-seletor-horario
+          [data]="formulario.controls.data.value ?? ''"
+          [valor]="formulario.controls.horario.value ?? ''"
+          (escolher)="formulario.controls.horario.setValue($event)" />
       </div>
-    </form>
-  </main>
-</div>
+    </section>
+
+    <section class="card">
+      <label>Observações (opcional)
+        <textarea formControlName="observacao" placeholder="Adicione informações relevantes sobre a consulta"></textarea>
+      </label>
+    </section>
+  </div>
+
+  <aside class="card lateral">
+    <h2>Resumo</h2>
+    <dl class="resumo">
+      <div><dt>Paciente</dt><dd>{{ buscaPaciente && formulario.controls.pacienteId.value ? buscaPaciente : '—' }}</dd></div>
+      <div><dt>Consulta</dt><dd>{{ formulario.controls.tipoConsulta.value || '—' }}</dd></div>
+      <div><dt>Data</dt><dd>{{ formulario.controls.data.value || '—' }}</dd></div>
+      <div><dt>Horário</dt><dd>{{ formulario.controls.horario.value || '—' }}</dd></div>
+    </dl>
+    @if (mensagem) { <p class="erro" role="alert">{{ mensagem }}</p> }
+    <button type="submit" class="btn btn-primario btn-bloco" [disabled]="carregando || carregandoOpcoes">
+      {{ carregando ? 'Confirmando…' : 'Confirmar agendamento' }}
+    </button>
+    <button type="button" class="btn btn-bloco" (click)="cancelar()">Cancelar</button>
+  </aside>
+</form>

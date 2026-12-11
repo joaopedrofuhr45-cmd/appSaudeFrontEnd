@@ -1,5 +1,8 @@
 <header class="header" [class.rolado]="rolado">
-  <a routerLink="/" fragment="inicio" class="logo">✚ Saúde+</a>
+  <a routerLink="/" fragment="inicio" class="logo" aria-label="Saúde+, início">
+    <svg class="marca" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.4-9.3C1.2 8.3 3 5 6.3 5c2 0 3.5 1.1 4.2 2.4h3C14.2 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.4 11.7 19.5 16.4 12 21 12 21Z"/></svg>
+    <span>Saúde<span class="mais">+</span></span>
+  </a>
 
   <nav class="nav" aria-label="Seções da página">
     @for (item of itens; track item.id) {
@@ -14,6 +17,8 @@
   </nav>
 
   <div class="acoes">
-    <a routerLink="/menu-inicial" class="btn-header btn-header-outline">Entrar</a>
+    <app-theme-toggle />
+    <a routerLink="/login" class="btn-header btn-header-outline">Entrar</a>
+    <a routerLink="/cadastro" class="btn-header btn-header-solido">Criar conta</a>
   </div>
 </header>

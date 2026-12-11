@@ -1,3 +1,5 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { provideRouter } from '@angular/router';
@@ -12,7 +14,7 @@ describe('ConfiguracoesMedicoComponent', () => {
     service.obterMeuPerfil.and.returnValue(of({ nome: 'Dra. Ana', email: 'ana@example.com', telefone: '11999990000', crm: '123', especialidade: 'Pediatria' } as any));
     service.atualizarPerfil.and.returnValue(of({ nome: 'Dra. Ana', email: 'ana@example.com', telefone: '11999990000' } as any));
     service.alterarSenha.and.returnValue(of(void 0));
-    await TestBed.configureTestingModule({ imports: [ConfiguracoesMedicoComponent], providers: [provideRouter([]), { provide: MedicoService, useValue: service }] }).compileComponents();
+    await TestBed.configureTestingModule({ imports: [ConfiguracoesMedicoComponent], providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting(), { provide: MedicoService, useValue: service }] }).compileComponents();
     fixture = TestBed.createComponent(ConfiguracoesMedicoComponent);
     fixture.detectChanges();
   });
@@ -21,11 +23,10 @@ describe('ConfiguracoesMedicoComponent', () => {
     expect(fixture.componentInstance.crm).toBe('123');
     expect(fixture.componentInstance.carregando).toBeFalse();
   });
-  it('does not submit a mismatched password confirmation', () => {
-    Object.assign(fixture.componentInstance, { senhaAtual: 'current', novaSenha: 'new-password', confirmarSenha: 'different' });
-    fixture.componentInstance.salvarSenha();
-    expect(service.alterarSenha).not.toHaveBeenCalled();
-    expect(fixture.componentInstance.erro).toContain('Confira as senhas');
+  it('changes the password with the new value only', () => {
+    fixture.componentInstance.salvarSenha('new-password1');
+    expect(service.alterarSenha).toHaveBeenCalledWith({ novaSenha: 'new-password1' });
+    expect(fixture.componentInstance.mensagem).toContain('Senha atualizada');
   });
   it('updates a valid profile', () => {
     fixture.componentInstance.salvar();

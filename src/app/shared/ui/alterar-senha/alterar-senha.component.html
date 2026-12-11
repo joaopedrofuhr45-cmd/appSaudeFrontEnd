@@ -1,5 +1,4 @@
 <form [formGroup]="form" (ngSubmit)="enviar()" class="senha-form">
-  <strong>Mudar senha</strong>
   <label>Nova senha
     <input [type]="mostrar ? 'text' : 'password'" formControlName="nova" autocomplete="new-password" />
   </label>

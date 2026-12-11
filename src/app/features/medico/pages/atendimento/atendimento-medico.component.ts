@@ -1,20 +1,17 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { statusTexto } from '@features/consulta/utils/status';
 import { DatePipe } from '@angular/common';
 import { finalize } from 'rxjs';
-import { SidebarComponent } from '@shared/ui/sidebar/sidebar.component';
-import { PageHeaderComponent } from '@shared/ui/page-header/page-header.component';
 import { ConsultaService } from '@features/consulta/services/consulta.service';
 import { ConsultaDetalhe } from '@features/consulta/models/consulta.model';
 
 @Component({
   selector: 'app-atendimento-medico',
   standalone: true,
-  imports: [FormsModule, DatePipe, SidebarComponent, PageHeaderComponent],
-  templateUrl: './atendimento-medico.component.html',
-  styleUrl: './atendimento-medico.component.css'
-})
+  imports: [FormsModule, DatePipe, RouterLink],
+  templateUrl: './atendimento-medico.component.html' })
 export class AtendimentoMedicoComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -26,6 +23,8 @@ export class AtendimentoMedicoComponent implements OnInit {
   carregando = true;
   finalizando = false;
   erro = '';
+
+  readonly statusTexto = statusTexto;
 
   ngOnInit(): void {
     if (!this.id) { this.erro = 'Consulta inválida.'; this.carregando = false; return; }

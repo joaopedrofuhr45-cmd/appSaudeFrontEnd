@@ -7,7 +7,6 @@ import { Component, Input, OnChanges, OnDestroy } from '@angular/core';
   styleUrl: './stat-card.component.css'
 })
 export class StatCardComponent implements OnChanges, OnDestroy {
-  @Input() icone = '';
   @Input() valor = '';
   @Input() label = '';
 

@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, NgZone, inject } from '@angular/core';
+import { ThemeToggleComponent } from '@shared/ui/theme-toggle/theme-toggle.component';
 import { Router, RouterLink } from '@angular/router';
 import {
   FormBuilder,
@@ -15,7 +16,7 @@ import { renderGoogleIdentityButton } from '@core/auth/services/google-identity'
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, ButtonComponent],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, ButtonComponent, ThemeToggleComponent],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css'],
 })

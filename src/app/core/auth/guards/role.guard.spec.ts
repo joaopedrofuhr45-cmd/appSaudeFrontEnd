@@ -28,7 +28,7 @@ describe('roleGuard', () => {
     auth.me.and.returnValue(of({ role: 'PACIENTE' } as any));
     const result = TestBed.inject(EnvironmentInjector).runInContext(() => roleGuard(route(['MEDICO']), {} as RouterStateSnapshot));
     expect(await firstValueFrom(result as any)).toBe(redirect);
-    expect(router.createUrlTree).toHaveBeenCalledWith(['/menu-inicial']);
+    expect(router.createUrlTree).toHaveBeenCalledWith(['/login']);
   });
 
   it('redirects when the session lookup fails', async () => {

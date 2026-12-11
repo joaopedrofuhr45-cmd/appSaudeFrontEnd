@@ -2,210 +2,94 @@
 
 <main>
   <section class="hero" id="inicio">
-    <div class="hero-texto" appReveal="esquerda">
-      <h1>Cuidado com a sua <span class="texto-gradiente">saúde</span>,<br>de forma simples</h1>
-      <p>Conecte pacientes, médicos e atendentes em um só lugar.</p>
-      <a routerLink="/login" class="hero-cta">Entrar na minha conta <span aria-hidden="true">→</span></a>
+    <div class="hero-texto">
+      <p class="etiqueta">Consultas e agendamentos</p>
+      <h1>Cuidado com a sua saúde, <span class="destaque-texto">de forma simples</span></h1>
+      <p class="hero-sub">Agende consultas, acompanhe seus atendimentos e conecte pacientes, médicos e atendentes em um só lugar.</p>
+      <div class="hero-acoes">
+        <a routerLink="/login" class="botao botao-primario">Entrar</a>
+        <a routerLink="/cadastro" class="botao">Criar conta</a>
+      </div>
     </div>
 
-    <div class="hero-icones" appReveal="direita" [appRevealDelay]="150">
-      <div class="icone-flutuante topo flutuar"><span>👤</span></div>
-      <div class="icone-central pulso"><span>➕</span></div>
-      <div class="icone-flutuante lado flutuar atraso"><span>📅</span></div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="mock">
+        <span class="mock-rotulo">Próxima consulta</span>
+        <strong class="mock-titulo">Cardiologia</strong>
+        <span class="mock-detalhe">Dra. Marina Alves · quarta-feira, 09:30</span>
+        <span class="mock-badge">Confirmada</span>
+      </div>
+      <div class="mock mock-lista">
+        <div class="mock-linha"><b>09:30</b><span>Marina Alves</span><i class="ponto ok"></i></div>
+        <div class="mock-linha"><b>11:00</b><span>Carlos Souza</span><i class="ponto espera"></i></div>
+        <div class="mock-linha"><b>14:30</b><span>Ana Ribeiro</span><i class="ponto ag"></i></div>
+      </div>
     </div>
   </section>
 
-  <section class="perfis">
-    <article class="card-perfil" appReveal [appRevealDelay]="0">
-      <div class="icone-perfil"><span>👤</span></div>
-      <h3>Para pacientes</h3>
-      <p>
-        Agende consultas, acompanhe seus atendimentos e tenha mais praticidade
-        no cuidado com a sua saúde.
-      </p>
-    </article>
-
-    <article class="card-perfil" appReveal [appRevealDelay]="100">
-      <div class="icone-perfil"><span>🩺</span></div>
-      <h3>Para médicos</h3>
-      <p>
-        Organize sua agenda, atenda seus pacientes e gerencie seus atendimentos
-        de forma simples e segura.
-      </p>
-    </article>
-
-    <article class="card-perfil" appReveal [appRevealDelay]="200">
-      <div class="icone-perfil"><span>👥</span></div>
-      <h3>Para atendentes</h3>
-      <p>
-        Facilite o agendamento, o atendimento e a comunicação entre pacientes
-        e médicos com mais eficiência.
-      </p>
-    </article>
-  </section>
-
-  <section class="como-funciona" id="como-funciona">
-    <div class="secao-intro" appReveal>
-      <span class="sobre-icone">✦</span>
-      <p class="secao-etiqueta">Cuidado conectado</p>
-      <h2>Uma jornada mais simples para todo mundo</h2>
-      <p>
-        Da organização da agenda ao acompanhamento das consultas, cada pessoa
-        encontra o que precisa.
-      </p>
+  <section class="secao" id="sobre">
+    <div class="secao-intro">
+      <p class="etiqueta">Uma área para cada perfil</p>
+      <h2>Tudo o que cada pessoa precisa, sem complicação</h2>
     </div>
-
-    <div class="perfis">
-      <article class="card-perfil" appReveal [appRevealDelay]="0">
-        <span class="etapa-numero">01</span>
-        <h3>Acesse sua área</h3>
-        <p>
-          Acesse a plataforma como paciente, médico ou atendente e encontre
-          recursos para sua rotina.
-        </p>
+    <div class="grade-3">
+      <article class="cartao">
+        <span class="icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+        </span>
+        <h3>Para pacientes</h3>
+        <p>Agende consultas, veja seus horários e acompanhe o histórico de atendimentos.</p>
       </article>
-
-      <article class="card-perfil" appReveal [appRevealDelay]="100">
-        <span class="etapa-numero">02</span>
-        <h3>Organize o cuidado</h3>
-        <p>
-          Consulte horários e mantenha as informações dos atendimentos
-          organizadas em um só lugar.
-        </p>
+      <article class="cartao">
+        <span class="icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 3v3M16 3v3M12 12.5v5M9.5 15h5"/></svg>
+        </span>
+        <h3>Para médicos</h3>
+        <p>Veja a agenda do dia, abra a consulta, registre o prontuário e finalize o atendimento.</p>
       </article>
-
-      <article class="card-perfil" appReveal [appRevealDelay]="200">
-        <span class="etapa-numero">03</span>
-        <h3>Acompanhe cada etapa</h3>
-        <p>
-          Tenha mais clareza sobre suas consultas e os próximos passos do
-          atendimento.
-        </p>
+      <article class="cartao">
+        <span class="icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4.5h6V7H9zM9 12h6M9 16h4"/></svg>
+        </span>
+        <h3>Para atendentes</h3>
+        <p>Organize a agenda da unidade e agende consultas para os pacientes em poucos passos.</p>
       </article>
     </div>
   </section>
 
-  <section class="beneficios">
-    <div class="beneficios-texto" appReveal>
-      <p class="secao-etiqueta">Feito para cuidar melhor</p>
-      <h2>Mais organização no cuidado diário</h2>
-      <p>
-        Uma experiência clara ajuda pacientes e equipes a manterem o foco no
-        que importa: um atendimento atencioso.
-      </p>
+  <section class="secao" id="como-funciona">
+    <div class="secao-intro">
+      <p class="etiqueta">Como funciona</p>
+      <h2>Do login ao atendimento em três passos</h2>
     </div>
+    <ol class="passos">
+      <li><span class="numero">1</span><h3>Entre na plataforma</h3><p>Use seu e-mail e senha. Você é levado direto para a área do seu perfil.</p></li>
+      <li><span class="numero">2</span><h3>Organize os horários</h3><p>Escolha especialidade, profissional, data e horário disponíveis.</p></li>
+      <li><span class="numero">3</span><h3>Acompanhe cada etapa</h3><p>Veja a situação da consulta e os detalhes do atendimento em um só lugar.</p></li>
+    </ol>
+  </section>
 
-    <div class="perfis">
-      <article class="card-perfil" appReveal [appRevealDelay]="0">
-        <div class="icone-perfil"><span>♡</span></div>
-        <h3>Informações acessíveis</h3>
-        <p>
-          Encontre o que precisa com uma navegação simples e direta.
-        </p>
-      </article>
-
-      <article class="card-perfil" appReveal [appRevealDelay]="100">
-        <div class="icone-perfil"><span>✓</span></div>
-        <h3>Uma experiência humana</h3>
-        <p>
-          Recursos pensados para aproximar as pessoas durante o atendimento.
-        </p>
-      </article>
-
-      <article class="card-perfil" appReveal [appRevealDelay]="200">
-        <div class="icone-perfil"><span>◷</span></div>
-        <h3>Rotina mais organizada</h3>
-        <p>
-          Agendas e consultas reunidas para facilitar o dia a dia.
-        </p>
-      </article>
+  <section class="chamada">
+    <h2>Pronto para começar?</h2>
+    <p>Crie sua conta de paciente em um minuto ou entre com a que você já tem.</p>
+    <div class="hero-acoes">
+      <a routerLink="/cadastro" class="botao botao-claro">Criar conta</a>
+      <a routerLink="/login" class="botao botao-contorno">Entrar</a>
     </div>
   </section>
 
-  <section class="chamada-final" appReveal="escala">
-    <p class="secao-etiqueta">Estamos aqui para ajudar</p>
-    <h2>Pronto para fazer parte?</h2>
-    <p>
-      Acesse a plataforma e encontre as ferramentas certas para o seu perfil.
-    </p>
-    <a routerLink="/login" class="btn-chamada">
-      Entrar na plataforma
-      <span class="btn-chamada-seta" aria-hidden="true">→</span>
-    </a>
-  </section>
-
-  <section class="sobre" id="sobre" appReveal>
-    <span class="sobre-icone">♡</span>
-    <div>
-      <h2>Sobre nós</h2>
-      <p>
-        Somos uma plataforma de saúde que acredita em um atendimento mais
-        acessível, organizado e humano.
-      </p>
-      <a class="link-sobre">Conheça nossa história →</a>
-    </div>
-  </section>
-  <section class="contato" id="contato">
+  <section class="secao" id="contato">
     <div class="contato-cartao">
-      <div class="contato-imagem" appReveal="esquerda">
-        <img
-          src="assets/contato-ilustracao.svg"
-          alt="Ilustração de uma atendente da Saúde+ com headset, pronta para ajudar"
-          width="520"
-          height="440"
-          loading="lazy"
-        />
-        <div class="contato-selo">
-          <span class="contato-selo-ponto" aria-hidden="true"></span>
-          <div>
-            <strong>Estamos online</strong>
-            <span>{{ contato.horario }}</span>
-          </div>
-        </div>
+      <div>
+        <p class="etiqueta">Fale com a gente</p>
+        <h2>Precisa de ajuda no primeiro acesso?</h2>
+        <p class="contato-intro">Escolha o canal que for mais conveniente. Respondemos no horário de atendimento.</p>
       </div>
-
-      <div class="contato-conteudo" appReveal="direita" [appRevealDelay]="100">
-        <p class="secao-etiqueta">Fale com a gente</p>
-        <h2>Estamos prontos para ajudar você</h2>
-        <p class="contato-intro">
-          Tem alguma dúvida sobre a plataforma ou precisa de apoio no seu
-          primeiro acesso? Escolha o canal que for mais conveniente.
-        </p>
-
-        <ul class="contato-lista">
-          <li>
-            <span class="contato-icone" aria-hidden="true">✉</span>
-            <div>
-              <strong>E-mail</strong>
-              <a [href]="'mailto:' + contato.email">{{ contato.email }}</a>
-            </div>
-          </li>
-          <li>
-            <span class="contato-icone" aria-hidden="true">☎</span>
-            <div>
-              <strong>Telefone</strong>
-              <a [href]="telefoneLink">{{ contato.telefone }}</a>
-            </div>
-          </li>
-          <li>
-            <span class="contato-icone" aria-hidden="true">◷</span>
-            <div>
-              <strong>Horário de atendimento</strong>
-              <span>{{ contato.horario }}</span>
-            </div>
-          </li>
-        </ul>
-
-        <div class="contato-acoes">
-          <a class="btn-contato btn-contato-solido" [href]="'mailto:' + contato.email">
-            Enviar e-mail
-            <span aria-hidden="true">→</span>
-          </a>
-          <a class="btn-contato btn-contato-outline" routerLink="/login">
-            Entrar na plataforma
-          </a>
-        </div>
-      </div>
+      <ul class="contato-lista">
+        <li><strong>E-mail</strong><a [href]="'mailto:' + contato.email">{{ contato.email }}</a></li>
+        <li><strong>Telefone</strong><a [href]="telefoneLink">{{ contato.telefone }}</a></li>
+        <li><strong>Atendimento</strong><span>{{ contato.horario }}</span></li>
+      </ul>
     </div>
   </section>
 </main>
@@ -213,41 +97,23 @@
 <footer class="rodape">
   <div class="rodape-conteudo">
     <div class="rodape-marca">
-      <a routerLink="/" fragment="inicio" class="rodape-logo">✚ Saúde+</a>
-      <p>
-        Uma plataforma de saúde que conecta pacientes, médicos e atendentes
-        para um atendimento mais acessível, organizado e humano.
-      </p>
+      <a routerLink="/" fragment="inicio" class="rodape-logo">Saúde<span>+</span></a>
+      <p>Uma plataforma de saúde que conecta pacientes, médicos e atendentes.</p>
     </div>
-
     <nav class="rodape-coluna" aria-label="Navegação do rodapé">
       <h4>Navegação</h4>
       <a routerLink="/" fragment="inicio">Início</a>
-      <a routerLink="/" fragment="sobre">Sobre nós</a>
+      <a routerLink="/" fragment="sobre">Para cada perfil</a>
       <a routerLink="/" fragment="como-funciona">Como funciona</a>
       <a routerLink="/" fragment="contato">Contato</a>
     </nav>
-
     <nav class="rodape-coluna" aria-label="Acesso à plataforma">
       <h4>Plataforma</h4>
-      <a routerLink="/login-paciente">Sou paciente</a>
-      <a routerLink="/login-medico">Sou médico</a>
-      <a routerLink="/login-atendente">Sou atendente</a>
+      <a routerLink="/login">Entrar</a>
+      <a routerLink="/cadastro">Criar conta</a>
     </nav>
-
-    <div class="rodape-coluna">
-      <h4>Contato</h4>
-      <a [href]="'mailto:' + contato.email">{{ contato.email }}</a>
-      <a [href]="telefoneLink">{{ contato.telefone }}</a>
-      <span>{{ contato.horario }}</span>
-    </div>
   </div>
-
   <div class="rodape-base">
     <span>© {{ ano }} Saúde+. Todos os direitos reservados.</span>
-    <span class="rodape-legal">
-      <span>Privacidade</span>
-      <span>Termos de uso</span>
-    </span>
   </div>
 </footer>

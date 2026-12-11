@@ -1,23 +1,19 @@
-<app-page-header
-  rotaVoltar="/paciente/dashboard"
-  textoVoltar="Voltar para o início"
-  acaoLabel="Nova consulta"
-  acaoRota="/paciente/agendar-consulta" />
+<div>
+  <a class="voltar" routerLink="/paciente/dashboard">← Voltar para o início</a>
+</div>
 
 @if (carregando) { <p class="estado">Carregando consulta…</p> }
 @if (erro) { <p class="erro" role="alert">{{ erro }}</p> }
 
 @if (consulta) {
-  <section class="topo">
+  <header class="topo-pagina">
     <div>
       <span class="rotulo">Detalhes da consulta</span>
       <h1>{{ consulta.especialidade }}</h1>
       <p>{{ consulta.dataHora | date:'EEEE, dd/MM/yyyy' }} às {{ consulta.dataHora | date:'HH:mm' }}</p>
     </div>
-    <app-status-badge
-      [status]="statusParaBadge(consulta.status)"
-      [texto]="statusTexto(consulta.status)" />
-  </section>
+    <app-status-badge [status]="statusParaBadge(consulta.status)" [texto]="statusTexto(consulta.status)" />
+  </header>
 
   <div class="colunas">
     <div class="coluna-principal">
@@ -35,25 +31,25 @@
 
       <section class="card">
         <h2>{{ concluida ? 'Observações do médico' : 'Observação' }}</h2>
-        <p class="observacao">{{ consulta.observacao || 'Nenhuma observação registrada.' }}</p>
+        <p class="nota">{{ consulta.observacao || 'Nenhuma observação registrada.' }}</p>
       </section>
     </div>
 
-    <aside class="card acoes">
+    <aside class="card lateral">
       <h2>Ações</h2>
-      <a class="btn primario" routerLink="/paciente/agendar-consulta">Agendar outra consulta</a>
-      <a class="btn" routerLink="/paciente/consultas-anteriores">Ver consultas anteriores</a>
+      <a class="btn btn-primario btn-bloco" routerLink="/paciente/agendar-consulta">Agendar outra consulta</a>
+      <a class="btn btn-bloco" routerLink="/paciente/consultas-anteriores">Ver consultas anteriores</a>
 
       @if (podeCancelar) {
         @if (!confirmandoCancelamento) {
-          <button type="button" class="btn perigo" (click)="pedirCancelamento()">Cancelar consulta</button>
+          <button type="button" class="btn btn-texto btn-perigo btn-bloco" (click)="pedirCancelamento()">Cancelar consulta</button>
         } @else {
           <div class="confirmacao" role="alertdialog" aria-label="Confirmar cancelamento">
             <p>Tem certeza que deseja cancelar esta consulta?</p>
-            <button type="button" class="btn perigo cheio" [disabled]="cancelando" (click)="confirmarCancelamento()">
+            <button type="button" class="btn btn-perigo btn-bloco" [disabled]="cancelando" (click)="confirmarCancelamento()">
               {{ cancelando ? 'Cancelando…' : 'Sim, cancelar' }}
             </button>
-            <button type="button" class="btn" [disabled]="cancelando" (click)="desistirDoCancelamento()">Voltar</button>
+            <button type="button" class="btn btn-bloco" [disabled]="cancelando" (click)="desistirDoCancelamento()">Voltar</button>
           </div>
         }
         @if (erroCancelamento) { <p class="erro" role="alert">{{ erroCancelamento }}</p> }

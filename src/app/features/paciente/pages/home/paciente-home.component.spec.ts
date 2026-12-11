@@ -2,26 +2,21 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
 import { provideRouter } from '@angular/router';
 import { PacienteHomeComponent } from './paciente-home.component';
-import { ConsultaService } from '@features/consulta/services/consulta.service';
 import { PacienteService } from '@features/paciente/services/paciente.service';
 
 describe('PacienteHomeComponent', () => {
   let fixture: ComponentFixture<PacienteHomeComponent>;
-  let service: jasmine.SpyObj<ConsultaService>;
   let paciente: jasmine.SpyObj<PacienteService>;
   beforeEach(async () => {
-    service = jasmine.createSpyObj<ConsultaService>('ConsultaService', ['listarEspecialidades']);
     paciente = jasmine.createSpyObj<PacienteService>('PacienteService', ['listarMinhasConsultas']);
     paciente.listarMinhasConsultas.and.returnValue(of([]));
-    service.listarEspecialidades.and.returnValue(of(['Clínica geral']));
-    await TestBed.configureTestingModule({ imports: [PacienteHomeComponent], providers: [provideRouter([]), { provide: ConsultaService, useValue: service }, { provide: PacienteService, useValue: paciente }] }).compileComponents();
+    await TestBed.configureTestingModule({ imports: [PacienteHomeComponent], providers: [provideRouter([]), { provide: PacienteService, useValue: paciente }] }).compileComponents();
     fixture = TestBed.createComponent(PacienteHomeComponent);
     fixture.detectChanges();
   });
-  it('loads consultations and specialties', () => {
+  it('loads consultations', () => {
     expect(paciente.listarMinhasConsultas).toHaveBeenCalled();
     expect(fixture.componentInstance.carregando).toBeFalse();
-    expect(fixture.componentInstance.especialidades).toEqual(['Clínica geral']);
   });
   it('derives upcoming and completed appointment summaries', () => {
     const future = new Date(Date.now() + 86400000).toISOString();

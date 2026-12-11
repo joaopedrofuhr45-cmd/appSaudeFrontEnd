@@ -3,6 +3,7 @@ import { AuthService } from '@core/auth/services/auth.service';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CadastroPacienteComponent } from './cadastro.component';
 import { ReactiveFormsModule } from '@angular/forms';
+import { provideRouter } from '@angular/router';
 
 describe('CadastroPacienteComponent', () => {
   let component: CadastroPacienteComponent;
@@ -15,6 +16,7 @@ describe('CadastroPacienteComponent', () => {
         ReactiveFormsModule
       ],
       providers: [
+        provideRouter([]),
         {
           provide: CadastroService,
           useValue: {}

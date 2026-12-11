@@ -1,56 +1,48 @@
-<div class="layout">
-  <app-sidebar
-    [nome]="nome"
-    [subtitulo]="subtitulo"
-    [itens]="[
-      { label: 'Consultas do dia', rota: '/medico/dashboard' },
-      { label: 'Configurações', rota: '/medico/configuracoes' }
-    ]"
-    rotaLogout="/login"
-  />
-
-  <main class="conteudo">
-    <app-page-header />
-
+<header class="topo-pagina">
+  <div>
     <h1>Consultas do dia</h1>
-    <p class="subtitulo">Acompanhe os atendimentos e prepare-se para cada paciente.</p>
+    <p>Hoje, {{ hoje | date:"EEEE, d 'de' MMMM" }}. Acompanhe os atendimentos e prepare-se para cada paciente.</p>
+  </div>
+</header>
 
-    <div class="filtros">
-      <label>Buscar paciente<input [(ngModel)]="busca" placeholder="Nome do paciente" /></label>
-      <label>Situação
-        <select [(ngModel)]="situacao">
-          <option value="">Todas</option>
-          <option value="CONFIRMADO">Confirmado</option>
-          <option value="EM_ESPERA">Em espera</option>
-          <option value="CONCLUIDO">Finalizado</option>
-          <option value="CANCELADO">Cancelado</option>
-        </select>
-      </label>
-    </div>
+<section class="stats" aria-label="Resumo do dia">
+  <app-stat-card [valor]="'' + consultas.length" label="Consultas no dia" />
+  <app-stat-card [valor]="'' + pendentes" label="Aguardando atendimento" />
+  <app-stat-card [valor]="'' + finalizadas" label="Finalizadas" />
+</section>
 
-    <div class="lista">
-      <div class="lista-topo">
-        <strong>{{ filtradas.length }} consultas agendadas</strong>
-        <span>Atualizar</span>
-      </div>
+<section class="filtros form" aria-label="Filtros">
+  <label class="campo campo-largo">Buscar paciente
+    <input [(ngModel)]="busca" placeholder="Nome do paciente" />
+  </label>
+  <div class="chips campo-dia" role="group" aria-label="Situação">
+    @for (opcao of situacoes; track opcao.valor) {
+      <button type="button" class="chip" [class.ativo]="situacao === opcao.valor" [attr.aria-pressed]="situacao === opcao.valor" (click)="situacao = opcao.valor">{{ opcao.rotulo }}</button>
+    }
+  </div>
+</section>
 
-      @if (carregando) {
-        <p>Carregando consultas...</p>
-      } @else {
-        @for (consulta of filtradas; track consulta.dataHora) {
-          <a [routerLink]="['/medico/consulta', consulta.id]" class="consulta-link">
-            <app-consulta-row
-              [horario]="consulta.horario"
-              [nome]="consulta.nomePaciente"
-              [detalhe]="consulta.detalhe"
-              [status]="statusParaBadge(consulta.status)"
-              [statusTexto]="statusTexto(consulta.status)"
-            />
-          </a>
-        } @empty {
-          <p>Nenhuma consulta encontrada.</p>
-        }
-      }
-    </div>
-  </main>
-</div>
+<section class="lista">
+  <div class="lista-topo">
+    <strong>{{ filtradas.length }} {{ filtradas.length === 1 ? 'consulta' : 'consultas' }}</strong>
+  </div>
+
+  @if (carregando) {
+    <p class="vazio">Carregando consultas…</p>
+  } @else {
+    @for (consulta of filtradas; track consulta.id) {
+      <a [routerLink]="['/medico/consulta', consulta.id]" class="linha-link">
+        <app-consulta-row
+          [horario]="consulta.horario"
+          [nome]="consulta.nomePaciente"
+          [detalhe]="consulta.detalhe"
+          [destaque]="consulta === proxima"
+          [status]="statusParaBadge(consulta.status)"
+          [statusTexto]="statusTexto(consulta.status)"
+        />
+      </a>
+    } @empty {
+      <p class="vazio">Nenhuma consulta encontrada.</p>
+    }
+  }
+</section>

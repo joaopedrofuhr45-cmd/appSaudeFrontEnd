@@ -2,7 +2,6 @@ import { Component, OnInit, inject } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
-import { PageHeaderComponent } from '@shared/ui/page-header/page-header.component';
 import { StatusBadgeComponent, StatusConsulta as StatusBadge } from '@features/consulta/components/status-badge/status-badge.component';
 import { ConsultaService } from '@features/consulta/services/consulta.service';
 import { ConsultaDetalhe } from '@features/consulta/models/consulta.model';
@@ -10,10 +9,8 @@ import { ConsultaDetalhe } from '@features/consulta/models/consulta.model';
 @Component({
   selector: 'app-detalhes-consulta-paciente',
   standalone: true,
-  imports: [DatePipe, RouterLink, PageHeaderComponent, StatusBadgeComponent],
-  templateUrl: './detalhes-consulta.component.html',
-  styleUrl: './detalhes-consulta.component.css',
-})
+  imports: [DatePipe, RouterLink, StatusBadgeComponent],
+  templateUrl: './detalhes-consulta.component.html' })
 export class DetalhesConsultaPacienteComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly service = inject(ConsultaService);

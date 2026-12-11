@@ -1,36 +1,46 @@
-<div class="layout">
-  <app-sidebar nome="Médico" subtitulo="Área médica"
-    [itens]="[{label:'Consultas do dia',rota:'/medico/dashboard'},{label:'Configurações',rota:'/medico/configuracoes'}]"
-    rotaLogout="/login" />
-  <main class="conteudo">
-    <app-page-header rotaVoltar="/medico/dashboard" textoVoltar="Voltar para consultas do dia" />
-    @if (carregando) { <p>Carregando consulta...</p> }
-    @if (erro) { <p class="erro">{{ erro }}</p> }
-    @if (consulta) {
-      <h1>Dados da consulta</h1>
-      <p>Consulta de {{ consulta.dataHora | date:'dd/MM/yyyy' }} às {{ consulta.dataHora | date:'HH:mm' }}.</p>
-      <div class="colunas">
-        <section class="card">
-          <h2>Informações</h2>
-          <div class="dados">
-            <div>Paciente<strong>{{ consulta.paciente }}</strong></div>
-            <div>Médico<strong>{{ consulta.medico }}</strong></div>
-            <div>Especialidade<strong>{{ consulta.especialidade }}</strong></div>
-            <div>Tipo<strong>{{ consulta.tipoConsulta }}</strong></div>
-            <div>Data e hora<strong>{{ consulta.dataHora | date:'dd/MM/yyyy HH:mm' }}</strong></div>
-            <div>Situação<app-status-badge [status]="statusParaBadge(consulta.status)" [texto]="consulta.status" /></div>
-          </div>
-          <div class="observacao"><strong>Observação</strong><p>{{ consulta.observacao || 'Nenhuma observação registrada.' }}</p></div>
-        </section>
-        <aside class="card">
-          <h2>Ações</h2>
-          @if (consulta.status !== 'CONCLUIDO' && consulta.status !== 'CANCELADO') {
-            <button class="primario" (click)="abrirAtendimento()">Iniciar atendimento</button>
-          } @else {
-            <p>Esta consulta já foi encerrada.</p>
-          }
-        </aside>
-      </div>
-    }
-  </main>
+<div>
+  <a class="voltar" routerLink="/medico/dashboard">← Voltar para consultas do dia</a>
 </div>
+
+@if (carregando) { <p class="estado">Carregando consulta…</p> }
+@if (erro) { <p class="erro" role="alert">{{ erro }}</p> }
+
+@if (consulta) {
+  <header class="topo-pagina">
+    <div>
+      <span class="rotulo">Dados da consulta</span>
+      <h1>{{ consulta.paciente }}</h1>
+      <p>{{ consulta.dataHora | date:'EEEE, dd/MM/yyyy' }} às {{ consulta.dataHora | date:'HH:mm' }} · {{ consulta.especialidade }}</p>
+    </div>
+    <app-status-badge [status]="statusParaBadge(consulta.status)" [texto]="statusTexto(consulta.status)" />
+  </header>
+
+  <div class="colunas">
+    <div class="coluna-principal">
+      <section class="card">
+        <h2>Informações</h2>
+        <div class="dados">
+          <div>Paciente<strong>{{ consulta.paciente }}</strong></div>
+          <div>Médico<strong>{{ consulta.medico }}</strong></div>
+          <div>Especialidade<strong>{{ consulta.especialidade }}</strong></div>
+          <div>Tipo<strong>{{ consulta.tipoConsulta }}</strong></div>
+          <div>Data e hora<strong>{{ consulta.dataHora | date:'dd/MM/yyyy HH:mm' }}</strong></div>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Observação</h2>
+        <p class="nota">{{ consulta.observacao || 'Nenhuma observação registrada.' }}</p>
+      </section>
+    </div>
+
+    <aside class="card lateral">
+      <h2>Ações</h2>
+      @if (consulta.status !== 'CONCLUIDO' && consulta.status !== 'CANCELADO') {
+        <button type="button" class="btn btn-primario btn-bloco" (click)="abrirAtendimento()">Iniciar atendimento</button>
+      } @else {
+        <p class="estado">Esta consulta já foi encerrada.</p>
+      }
+      <a class="btn btn-bloco" routerLink="/medico/dashboard">Voltar à agenda</a>
+    </aside>
+  </div>
+}

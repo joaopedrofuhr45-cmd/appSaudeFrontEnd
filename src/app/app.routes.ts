@@ -20,20 +20,22 @@ export const routes: Routes = [
   {
     path: 'atendente',
     canActivate: [roleGuard],
-    data: { roles: ['ATENDENTE'] },
+    data: { roles: ['ATENDENTE'], perfil: 'atendente' },
+    loadComponent: () => import('./features/shell/shell.component').then((m) => m.ShellComponent),
     loadChildren: () => import('./features/atendente/atendente.routes').then((m) => m.ATENDENTE_ROUTES),
   },
   {
     path: 'medico',
     canActivate: [roleGuard],
-    data: { roles: ['MEDICO'] },
+    data: { roles: ['MEDICO'], perfil: 'medico' },
+    loadComponent: () => import('./features/shell/shell.component').then((m) => m.ShellComponent),
     loadChildren: () => import('./features/medico/medico.routes').then((m) => m.MEDICO_ROUTES),
   },
   {
     path: 'paciente',
     canActivate: [roleGuard],
-    data: { roles: ['USUARIO'] },
-    loadComponent: () => import('./features/paciente/layout/paciente-layout.component').then((m) => m.PacienteLayoutComponent),
+    data: { roles: ['USUARIO'], perfil: 'paciente' },
+    loadComponent: () => import('./features/shell/shell.component').then((m) => m.ShellComponent),
     loadChildren: () => import('./features/paciente/paciente.routes').then((m) => m.PACIENTE_ROUTES),
   },
 ];

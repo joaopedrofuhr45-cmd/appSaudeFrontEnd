@@ -24,7 +24,7 @@ export const apiInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req.clone({ withCredentials: true })).pipe(
     catchError((erro: unknown) => {
       if (erro instanceof HttpErrorResponse && erro.status === 401 && !ehRotaDeAuth) {
-        router.navigate(['/menu-inicial']);
+        router.navigate(['/login']);
       }
       return throwError(() => erro);
     })

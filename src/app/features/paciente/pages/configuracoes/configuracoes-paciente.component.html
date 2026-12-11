@@ -1,15 +1,30 @@
-<app-page-header />
-<section class="titulo"><h1>Configurações</h1><p>Gerencie seu perfil, suas informações de acesso e a segurança da conta.</p></section>
-@if (carregando) { <p>Carregando seus dados…</p> }
-<app-avatar-upload recurso="pacientes" [nome]="nome" [fotoUrl]="fotoUrl" />
-<form class="dados" [formGroup]="dados" (ngSubmit)="salvarDados()">
-  <label>Nome completo<input formControlName="nome" /></label>
-  <label>E-mail<input type="email" formControlName="email" /></label>
-  <label>Telefone<input type="tel" formControlName="telefone" /></label>
-  @if (mensagemDados) { <p class="mensagem">{{ mensagemDados }}</p> }
-  <button type="submit" [disabled]="salvandoDados">{{ salvandoDados ? 'Salvando…' : '▣ Salvar alterações' }}</button>
+<header class="topo-pagina">
+  <div>
+    <h1>Configurações</h1>
+    <p>Gerencie seu perfil, suas informações de acesso e a segurança da conta.</p>
+  </div>
+</header>
+
+@if (carregando) { <p class="estado">Carregando seus dados…</p> }
+
+<section class="card">
+  <app-avatar-upload recurso="pacientes" [nome]="nome" [fotoUrl]="fotoUrl" />
+</section>
+
+<form class="card form" [formGroup]="dados" (ngSubmit)="salvarDados()">
+  <h2>Dados pessoais</h2>
+  <div class="grade-form">
+    <label class="span-2">Nome completo<input formControlName="nome" autocomplete="name" /></label>
+    <label>E-mail<input type="email" formControlName="email" autocomplete="email" /></label>
+    <label>Telefone<input type="tel" formControlName="telefone" autocomplete="tel" /></label>
+  </div>
+  @if (mensagemDados) { <p class="mensagem" role="status">{{ mensagemDados }}</p> }
+  <div class="form-acoes">
+    <button type="submit" class="btn btn-primario" [disabled]="salvandoDados">{{ salvandoDados ? 'Salvando…' : 'Salvar alterações' }}</button>
+  </div>
 </form>
-<section class="seguranca">
-  <h2>Segurança</h2><p>Atualize sua senha periodicamente para manter sua conta protegida.</p>
+
+<section class="card form">
+  <h2>Segurança</h2>
   <app-alterar-senha [salvando]="salvandoSenha" [mensagem]="mensagemSenha" [erro]="erroSenha" (salvar)="salvarSenha($event)" />
 </section>

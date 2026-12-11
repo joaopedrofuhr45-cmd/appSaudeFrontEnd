@@ -13,6 +13,7 @@ describe('HeaderComponent', () => {
     const header: HTMLElement = fixture.nativeElement;
     expect(header.textContent).toContain('Saúde+');
     expect(header.textContent).toContain('Como funciona');
-    expect(header.querySelector('a[href="/menu-inicial"]')?.textContent).toContain('Entrar');
+    expect(header.querySelector('a[href="/login"]')?.textContent).toContain('Entrar');
+    expect(header.querySelector('a[href="/cadastro"]')?.textContent).toContain('Criar conta');
   });
 });

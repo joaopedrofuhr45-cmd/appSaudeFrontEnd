@@ -1,6 +1,5 @@
 import { Component, OnInit, ViewChild, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { PageHeaderComponent } from '@shared/ui/page-header/page-header.component';
 import { AvatarUploadComponent } from '@shared/ui/avatar-upload/avatar-upload.component';
 import { AlterarSenhaComponent } from '@shared/ui/alterar-senha/alterar-senha.component';
 import { finalize } from 'rxjs';
@@ -9,10 +8,8 @@ import { PacienteService } from '@features/paciente/services/paciente.service';
 @Component({
   selector: 'app-configuracoes-paciente',
   standalone: true,
-  imports: [ReactiveFormsModule, PageHeaderComponent, AvatarUploadComponent, AlterarSenhaComponent],
-  templateUrl: './configuracoes-paciente.component.html',
-  styleUrl: './configuracoes-paciente.component.css',
-})
+  imports: [ReactiveFormsModule, AvatarUploadComponent, AlterarSenhaComponent],
+  templateUrl: './configuracoes-paciente.component.html' })
 export class ConfiguracoesPacienteComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly pacienteService = inject(PacienteService);
